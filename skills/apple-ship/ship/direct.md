@@ -152,7 +152,7 @@ jobs:
 
   release:
     needs: build
-    uses: vuon9/gh-workflows/.github/workflows/macos-release.yml@v0.2.0
+    uses: vuon9/gh-workflows/.github/workflows/macos-release.yml@739994a7960820b126288a5a8b516a81531a75a3 # v0.2.0
     with:
       app-name: DevToolbox
       team-id: ${{ vars.APPLE_TEAM_ID }}

@@ -11,7 +11,7 @@ When exploring the codebase, read `CONTEXT.md` (if it exists) to get a clear men
 
 ## Redact
 
-This skill has you show commands, outputs and captured artifacts. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Captured artifacts carry auth headers: quote only the lines that carry the signal.
+This skill has you show commands, outputs and captured artifacts. **Redact every secret first**, before captured output enters your context: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Never read or print a whole captured artifact that may carry auth headers. Extract only the lines you need through a redaction step first, for example a command that strips `Authorization` and `Cookie` headers.
 
 If the redacted output is not enough to diagnose the bug, say so and ask the user.
 

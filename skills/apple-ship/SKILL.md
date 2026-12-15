@@ -15,6 +15,7 @@ Use this for any work that builds or ships an app targeting iOS or macOS, regard
 - Treat Apple Developer Team IDs, bundle IDs, and App Store Connect app IDs as project configuration. Do not hard-code personal examples into public docs.
 - Check `git status` before touching unrelated workflow, signing, version, or project changes.
 - If a signing identity's private key is missing, stop. A certificate alone cannot produce a usable signature.
+- Overwriting GitHub Actions repository secrets with `gh secret set` and changing keychains (`security create-keychain`, `security list-keychain -s`, `security set-key-partition-list`) are operational changes that need explicit user approval. A caller workflow passes only the secrets a reusable workflow needs, never `secrets: inherit`.
 
 ## Route to the right doc
 

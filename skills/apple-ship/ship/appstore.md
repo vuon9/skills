@@ -43,7 +43,7 @@ printf "%s" "$APP_STORE_CONNECT_API_ISSUER_ID" | gh secret set APP_STORE_CONNECT
 Prefer a thin wrapper that calls a reusable workflow. The public `vuon9/gh-workflows` repository can be reused directly for iOS TestFlight uploads, or forked if the project needs its own contract. Pin to the exact tested reusable workflow version:
 
 ```yaml
-uses: vuon9/gh-workflows/.github/workflows/ios-testflight.yml@v0.1.8
+uses: vuon9/gh-workflows/.github/workflows/ios-testflight.yml@c1aa2d48fcb12a6f351b2cf08abe945f333431e9 # v0.1.8
 ```
 
 Keep the caller wrapper small:
@@ -66,7 +66,7 @@ on:
 
 jobs:
   testflight:
-    uses: vuon9/gh-workflows/.github/workflows/ios-testflight.yml@v0.1.8
+    uses: vuon9/gh-workflows/.github/workflows/ios-testflight.yml@c1aa2d48fcb12a6f351b2cf08abe945f333431e9 # v0.1.8
     with:
       project-path: App.xcodeproj
       scheme: App
@@ -75,8 +75,18 @@ jobs:
       skip-tests: ${{ inputs.skip-tests }}
       skip-cert-check: ${{ inputs.skip-cert-check }}
       runner-label: macos-26
-    secrets: inherit
+    secrets:
+      APP_STORE_CONNECT_API_KEY_P8: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+      APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+      APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+      APPLE_DISTRIBUTION_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_P12_BASE64 }}
+      APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD }}
+      APPLE_DEVELOPMENT_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_P12_BASE64 }}
+      APPLE_DEVELOPMENT_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_PASSWORD }}
+      APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
 ```
+
+Pass only the secrets the workflow reads. `ios-testflight.yml` reads the three App Store Connect values and the five Apple signing values above, so name all eight and never `secrets: inherit`.
 
 Use a runner with the SDK currently required by App Store Connect.
 
